@@ -16,6 +16,16 @@ A complete open-world adventure in **one self-contained HTML file**. No build st
 no downloads, no external assets, fonts, or network calls. Open `game/index.html` in any
 modern browser (desktop or mobile) and play — it works fully offline.
 
+## Packaging check
+
+`node main.ts` first runs an Emberfall-specific pre-flight check before copying
+anything: it verifies `game/index.html` exists and is non-empty, that
+`screenshots/` holds 3–4 JPEG/PNG captures, and that each capture is non-empty
+and within the 256 KiB dossier cap. All problems are reported together; on a
+complete entry it prints the game size, screenshot total, and cover image, then
+hands off to the standard make.fun packaging (`MAKEFUN_OUTPUT_DIR` overrides the
+output directory outside the grader).
+
 ## The quest
 
 The five Ember Shrines have gone dark and night is swallowing the vale. Roam a

@@ -22,6 +22,57 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// ---- Emberfall Vale packaging checks (entry-specific, added on top of the kit) ----
+// Fail early with a readable reason instead of a raw cpSync/dossier error when the
+// hand-in is incomplete: the single-file game must be present and non-empty, and
+// screenshots/ must hold the 3-4 JPEG/PNG captures the dossier expects (first by
+// name is the cover). On a complete entry this only prints a one-line summary.
+function checkEmberfallEntry(root: string): void {
+  // Collect every problem and report them together, so one run shows all fixes needed.
+  const problems: string[] = [];
+  const indexPath = join(root, 'game', 'index.html');
+  let indexBytes = 0;
+  if (!existsSync(indexPath) || !lstatSync(indexPath).isFile()) {
+    problems.push('game/index.html is missing — the single-file game must sit at game/index.html');
+  } else if ((indexBytes = lstatSync(indexPath).size) === 0) {
+    problems.push('game/index.html is empty (0 bytes) — refusing to package a blank game');
+  }
+  const shotsDir = join(root, 'screenshots');
+  let shots: string[] = [];
+  let shotsBytes = 0;
+  if (!existsSync(shotsDir) || !lstatSync(shotsDir).isDirectory()) {
+    problems.push('screenshots/ is missing — add 3-4 JPEG/PNG captures, the first by name is the cover');
+  } else {
+    try {
+      shots = readdirSync(shotsDir)
+        .filter((name) => !name.startsWith('.') && /\.(?:jpe?g|png)$/i.test(name))
+        .sort();
+    } catch (err) {
+      problems.push(`screenshots/ cannot be read (${err instanceof Error ? err.message : String(err)})`);
+    }
+    if (shots.length < 3 || shots.length > 4) {
+      problems.push(`screenshots/ holds ${shots.length} JPEG/PNG file(s) (${shots.join(', ') || 'none'}); expected 3-4`);
+    }
+    for (const name of shots) {
+      const bytes = lstatSync(join(shotsDir, name)).size;
+      shotsBytes += bytes;
+      if (bytes === 0) problems.push(`screenshots/${name} is empty (0 bytes) — recapture it`);
+      else if (bytes > 262144) problems.push(`screenshots/${name} is ${bytes.toLocaleString('en-US')} bytes; the dossier cap is 262,144 — recompress it`);
+    }
+  }
+  if (problems.length > 0) {
+    throw new Error(
+      `Emberfall Vale: entry is not ready to package (${problems.length} problem${problems.length === 1 ? '' : 's'}):\n` +
+        problems.map((p) => `  - ${p}`).join('\n'),
+    );
+  }
+  console.log(
+    `Emberfall Vale: packaging game/index.html (${indexBytes.toLocaleString('en-US')} bytes) ` +
+      `with ${shots.length} screenshots (${shotsBytes.toLocaleString('en-US')} bytes total, cover: ${shots[0]}) -> ${out}`,
+  );
+}
+checkEmberfallEntry(here);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
