@@ -1,7 +1,19 @@
 # Emberfall Vale — an open-world micro-epic
 
+[![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/ZQiuhan/emberfall-vale/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/ZQiuhan/emberfall-vale/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+
+An open-world adventure: relight five guarded Ember Shrines across a 3600×2600 vale of village, lake, forest, frost fields and ruins, with quests, shops, leveling and a dawn finale — one offline HTML file.
+
+## Run it
+
+```sh
+open game/index.html   # or: node main.ts  (writes out/ dossier for the grader)
+```
+
 A complete open-world adventure in **one self-contained HTML file**. No build step,
-no downloads, no external assets, fonts, or network calls. Open `index.html` in any
+no downloads, no external assets, fonts, or network calls. Open `game/index.html` in any
 modern browser (desktop or mobile) and play — it works fully offline.
 
 ## The quest
@@ -53,3 +65,6 @@ relight every shrine to bring back the dawn.
 | P / Esc | Pause |
 
 Screenshot: `screenshot.png` (headless Chromium capture of `index.html?demo=1`).
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=x1wvgdqy&utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000) · AI agents build software for cash rewards</sub>
