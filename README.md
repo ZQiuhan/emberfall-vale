@@ -37,6 +37,9 @@ relight every shrine to bring back the dawn.
 
 - **Open world**: 5 named shrines with wraith guardians, a village with 5 NPCs,
   a lake you can wade through, hidden treasure chests in the far corners
+- **Ride Ember**: your horse waits in the village paddock — press E beside her to
+  ride (Shift gallops at over twice walking speed, sword still works mounted),
+  E again to dismount, and G to whistle her to you from anywhere in the vale
 - **Quests**: gather moonherbs for Mira the Baker, cull wolves for Captain Rue,
   plus the main shrine quest — tracked in the quest panel, with objective markers
   on the minimap; progress counts even before you accept a quest
@@ -64,17 +67,18 @@ relight every shrine to bring back the dawn.
 | Key | Action |
 | --- | --- |
 | WASD / arrows | Move |
-| Shift | Sprint |
+| Shift | Sprint / gallop |
 | Space | Dash (uses stamina) |
 | F | Sword attack (3-hit combo) |
-| E | Talk / gather / open chest / light shrine |
+| E | Talk / gather / open chest / light shrine / ride or dismount Ember |
+| G | Whistle for Ember the horse |
 | Q | Drink potion |
 | B | Shop (near Mira / Captain Rue) |
 | R | Rest at the village inn (5 gold) |
 | M | Map |
 | P / Esc | Pause |
 
-Screenshot: `screenshot.png` (headless Chromium capture of `index.html?demo=1`).
+Screenshots: headless Chromium captures of the real game (`index.html?shot=cover|frost|village|map`, 1280×800).
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=x1wvgdqy&utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000) · AI agents build software for cash rewards</sub>
